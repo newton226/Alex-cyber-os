@@ -39,7 +39,7 @@ jobs:
           }' > package.json
           
           npm install
-          npx cap init "Alex App" "com.muslimu.alexcyber" --web-dir=www
+          npx cap init "Alex App" "com.muslimu.alexcyberv2" --web-dir=www
           npx cap add android
 
       - name: Set Android SDK Location and Compile
