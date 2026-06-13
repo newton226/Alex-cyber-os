@@ -27,6 +27,29 @@ jobs:
           npx cap init "Alex OS" "com.muslimu.alexcyber" --web-dir=www
           npx cap add android
 
+      - name: Inject Android Native Engine (Alex Core)
+        run: |
+          # 1. Hamisha na weka Accessibility Config kwenye res/xml
+          mkdir -p android/app/src/main/res/xml
+          if [ -f "accessibility_service_config.xml" ]; then
+            cp accessibility_service_config.xml android/app/src/main/res/xml/
+          fi
+          
+          # Weka pia strings za description ili isifeli
+          mkdir -p android/app/src/main/res/values
+          echo '<?xml version="1.0" encoding="utf-8"?><resources><string name="accessibility_description">Alex Cyber Intelligence Core System for Device Automation.</string></resources>' > android/app/src/main/res/values/strings_alex.xml
+
+          # 2. Hamisha na weka faili la Java kwenye Java Package
+          mkdir -p android/app/src/main/java/com/muslimu/alexcyber
+          if [ -f "AlexAccessibilityService.java" ]; then
+            cp AlexAccessibilityService.java android/app/src/main/java/com/muslimu/alexcyber/
+          fi
+
+          # 3. Badilisha AndroidManifest.xml kutumia lile letu la Accessibility
+          if [ -f "AndroidManifest.xml" ]; then
+            cp AndroidManifest.xml android/app/src/main/
+          fi
+
       - name: Build APK with Gradle
         run: |
           cd android
@@ -35,5 +58,5 @@ jobs:
       - name: Upload APK Package
         uses: actions/upload-artifact@v4
         with:
-          name: Alex-Base-APK
+          name: Alex-Engine-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
